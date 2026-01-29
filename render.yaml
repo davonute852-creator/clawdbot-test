@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: moltbot
+    env: node
+    buildCommand: curl -fsSL https://molt.bot/install.sh | bash
+    startCommand: clawdbot gateway run --bind 0.0.0.0 --port $PORT
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+
